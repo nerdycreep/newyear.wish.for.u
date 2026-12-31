@@ -50,7 +50,7 @@ h1{font-family:'Great Vibes',cursive;font-size:clamp(40px,9vw,66px);line-height:
 <header class="ui"><button id="mute" type="button">Sound on</button><h1 id="title">A night for you</h1><p id="hint" aria-live="polite">Turn your sound on, then tap to begin.</p></header>
 <footer class="ui">
 <form id="form" hidden>
-<button type="button" id="release">Release the lantern</button>
+<button>Release the lantern</button>
 </form>
 <p id="card" aria-live="polite" style="font:italic 500 26px 'Cormorant Garamond',Georgia,serif;min-height:1.4em;opacity:0"></p>
 <button id="sky" hidden>Light up the sky</button>
@@ -58,7 +58,7 @@ h1{font-family:'Great Vibes',cursive;font-size:clamp(40px,9vw,66px);line-height:
 <div id="veil" hidden>
 <button id="env" aria-label="A letter for you. Tap to open."><span>27</span></button>
 <div id="letter" hidden>
-<p id="dear"></p>
+<p id="dear">Dear you,</p>
 <p>—&.Happy new year buat kita semuaa. Aku mau berterima kasih banyak buat kalian—teman-temanku yang selama ini ada, atau yang baru datang di akhir tahun ini. Rasanya seneng sekali bisa kenal kalian dengan pribadi yang beda-beda. Bukan berarti kalian tidak sama; di mata dan hatiku kalian tetap sama. Cuma rasanya, setiap chat kalian atau pas aku diving bales pesan-pesan kalian yang penuh energi, aku ngerasa kalian memang baik banget buat akuuu.
 Makasih juga udah nerima kealayan ku ini, hehe. Kadang aku mikir, aku over sharing nggak ya? Tapi mungkin itu juga yang bikin kita bisa sedekat ini. Aku berusaha nyari topik buat kalian, dan aku harap kalian ngebalesnya pakai hati, bukan cuma jari yang ngetik seadanya. 🌟🌟</p>
 <p>666&.Maaf ya kalau selama ini pesanku kurang bikin puas waktu bales chat kalian yang vibes-nya happy. Kadang di satu momen aku ngerasa kurang sefrekuensi—kayak kita nggak saling bertukar bicara yang sepadan. Tapi aku rasa nggak apa-apa juga berteman sama kamu, karena bisa jadi pelajaran buat aku ke depannya.</p>
@@ -72,7 +72,7 @@ Semisal aku ada salah ke kalian semua, aku minta maaf banget.</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // change the names here
-const FROM="Morgana Savanth",TO="Friend";
+const FROM="@sikucin",TO="Friends";
 const $=id=>document.getElementById(id),R=Math.random,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -117,20 +117,14 @@ function note(g,x){
 }
 function write(){
   const g=face.getContext("2d");g.setTransform(2,0,0,2,0,0);paper(g,1024,512);note(g,256);
-  note(g,768);
-  g.fillStyle="#3d1208";g.textAlign="center";
-  const lines=[""];
-  g.font="italic 500 30px 'EB Garamond',Georgia,serif";
-  "May every effort in 2027 you make bring you closer to the life you've always wanted.".split(" ").forEach(w=>{const i=lines.length-1,t=(lines[i]+" "+w).trim();if(g.measureText(t).width>250&&lines[i])lines.push(w);else lines[i]=t});
-  for(const x of [256,768]){
-    g.font="italic 500 24px 'EB Garamond',Georgia,serif";g.fillText("To "+TO,x,140,250);
-    g.fillText("From "+FROM,x,408,250);
-    g.font="italic 500 30px 'EB Garamond',Georgia,serif";
-    lines.forEach((t,i)=>g.fillText(t,x,276+(i-(lines.length-1)/2)*38,260));
-  }
+  g.fillStyle="#4a1d0e";g.textAlign="center";
+  g.font="italic 500 34px 'EB Garamond',Georgia,serif";g.fillText("To "+TO,256,148,290);
+  g.font="60px 'Great Vibes',cursive";
+  ["May 2027","be gentle","with you"].forEach((t,i)=>g.fillText(t,256,225+i*62,290));
+  g.font="italic 500 30px 'EB Garamond',Georgia,serif";g.fillText("From "+FROM,256,408,290);
   faceTex.anisotropy=8;faceTex.needsUpdate=true;
 }
-write();document.fonts.load("italic 500 50px 'EB Garamond'").then(write);
+write();document.fonts.load("italic 500 50px 'EB Garamond'").then(write);document.fonts.load("60px 'Great Vibes'").then(write);
 const hero=new THREE.Group();
 const body=new THREE.Mesh(new THREE.CylinderGeometry(3.3,2.4,7,40,1,true,-Math.PI/2),new THREE.MeshBasicMaterial({map:faceTex,side:THREE.DoubleSide}));
 const halo=sprite(glow,true);halo.scale.set(17,17,1);halo.material.opacity=.5;
@@ -147,17 +141,17 @@ for(let i=0;i<380;i++){
 }
 
 // seven wishes, one inside each bright lantern
-const WISHES=["May success, abundance, and happiness always find you.","May you never have to sacrifice your happiness just to achieve your ambitions.","May life be kinder to you, and may your dreams find their way home.","May you always be healthy, protected, and surrounded by genuine love.","May we continue choosing each other, through every season of life.","May this year bring us more love, patience, laughter, and beautiful memories.","May everything good you've given to this world find its way back to you."];
+const WISHES=["May your mornings feel lighter.","May your hard work finally bloom.","May you stay healthy, always.","May good news find you.","May your heart feel at home.","May money come easier this year.","May you be kinder to yourself."];
 const SLOTS=[[-.62,.45],[.58,.52],[-.05,.26],[.66,.06],[-.66,-.02],[.3,-.24],[-.34,-.34]];
 // 3D wish lanterns
 function wishFace(text){
   return canvas(2048,1024,g=>{
     g.scale(2,2);paper(g,1024,512);if(!text)return;
     note(g,256);note(g,768);
-    g.fillStyle="#3d1208";g.textAlign="center";g.font="italic 500 34px 'EB Garamond',Georgia,serif";
+    g.fillStyle="#3d1208";g.textAlign="center";g.font="italic 500 50px 'EB Garamond',Georgia,serif";
     const lines=[""];
-    text.split(" ").forEach(w=>{const i=lines.length-1,t=(lines[i]+" "+w).trim();if(g.measureText(t).width>230&&lines[i])lines.push(w);else lines[i]=t});
-    for(const x of [256,768])lines.forEach((t,i)=>g.fillText(t,x,276+(i-(lines.length-1)/2)*42,240));
+    text.split(" ").forEach(w=>{const i=lines.length-1,t=(lines[i]+" "+w).trim();if(g.measureText(t).width>300&&lines[i])lines.push(w);else lines[i]=t});
+    for(const x of [256,768])lines.forEach((t,i)=>g.fillText(t,x,256+(i-(lines.length-1)/2)*60));
   });
 }
 const blank=wishFace(""),tube=new THREE.CylinderGeometry(3.3,2.4,7,40,1,true,-Math.PI/2),rim=new THREE.MeshBasicMaterial({color:0x6b2a0c});
@@ -257,7 +251,8 @@ function enterMenu(){
   show.forEach(clearTimeout);state="write";hero.visible=true;hero.position.y=-22;$("form").hidden=false;
   $("title").textContent="A Thousand Lanterns for 2027";say("This lantern already carries a wish.");
 }
-$("release").onclick=()=>{
+$("form").onsubmit=e=>{
+  e.preventDefault();
   document.activeElement.blur();state="fly";t=0;$("form").hidden=true;
   $("title").textContent="";say("There it goes.");whoosh();chime();
   crowd.forEach((l,i)=>{const near=i<230;l.v*=1.4;l.s.visible=true;l.s.position.y=near?-14+R()*38:-18-R()*26;l.s.material.opacity=0;l.boost=.12});
@@ -297,7 +292,7 @@ renderer.domElement.onclick=begin;
 $("sky").onclick=()=>state==="find"?catchWish(wishes.find(l=>!l.age)):tap((R()-.5)*20,cam.position.y+4+R()*8);
 $("env").onclick=()=>{
   $("dear").textContent="Dear "+TO+",";
-  $("mine").innerHTML='With Full of Joy, <a href="https://t.me/JungSolmii" target="_blank" rel="noopener" style="color:inherit">'+FROM+"</a>";
+  $("mine").innerHTML='With love, <a href="https://t.me/Gaanggers" target="_blank" rel="noopener" style="color:inherit">'+FROM+"</a>";
   $("env").hidden=true;$("letter").hidden=false;rustle();chime();
 };
 $("again").onclick=()=>location.reload();
