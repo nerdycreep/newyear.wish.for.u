@@ -118,10 +118,10 @@ function note(g,x){
 function write(){
   const g=face.getContext("2d");g.setTransform(2,0,0,2,0,0);paper(g,1024,512);note(g,256);
   g.fillStyle="#4a1d0e";g.textAlign="center";
-  g.font="italic 500 34px 'EB Garamond',Georgia,serif";g.fillText("To "+TO,256,148,290);
-  g.font="60px 'Great Vibes',cursive";
-  ["Semoga 2027","ramah","ke kamu"].forEach((t,i)=>g.fillText(t,256,225+i*62,290));
-  g.font="italic 500 30px 'EB Garamond',Georgia,serif";g.fillText("From "+FROM,256,408,290);
+  g.font="italic 500 26px 'EB Garamond',Georgia,serif";g.fillText("To "+TO,256,146,280);
+  g.font="44px 'Great Vibes',cursive";
+  ["Semoga 2027","ramah","ke kamu"].forEach((t,i)=>g.fillText(t,256,220+i*58,280));
+  g.font="italic 500 23px 'EB Garamond',Georgia,serif";g.fillText("From "+FROM,256,406,280);
   faceTex.anisotropy=8;faceTex.needsUpdate=true;
 }
 write();document.fonts.load("italic 500 50px 'EB Garamond'").then(write);document.fonts.load("60px 'Great Vibes'").then(write);
@@ -148,10 +148,16 @@ function wishFace(text){
   return canvas(2048,1024,g=>{
     g.scale(2,2);paper(g,1024,512);if(!text)return;
     note(g,256);note(g,768);
-    g.fillStyle="#3d1208";g.textAlign="center";g.font="italic 500 50px 'EB Garamond',Georgia,serif";
-    const lines=[""];
-    text.split(" ").forEach(w=>{const i=lines.length-1,t=(lines[i]+" "+w).trim();if(g.measureText(t).width>300&&lines[i])lines.push(w);else lines[i]=t});
-    for(const x of [256,768])lines.forEach((t,i)=>g.fillText(t,x,256+(i-(lines.length-1)/2)*60));
+    g.fillStyle="#3d1208";g.textAlign="center";
+    let size=40,lines;
+    while(true){
+      g.font="italic 500 "+size+"px 'EB Garamond',Georgia,serif";
+      lines=[""];
+      text.split(" ").forEach(w=>{const i=lines.length-1,t=(lines[i]+" "+w).trim();if(g.measureText(t).width>280&&lines[i])lines.push(w);else lines[i]=t});
+      if(lines.length*size*1.25<=270||size<=24)break;
+      size-=2;
+    }
+    for(const x of [256,768])lines.forEach((t,i)=>g.fillText(t,x,266+(i-(lines.length-1)/2)*size*1.25+size*.3,300));
   });
 }
 const blank=wishFace(""),tube=new THREE.CylinderGeometry(3.3,2.4,7,40,1,true,-Math.PI/2),rim=new THREE.MeshBasicMaterial({color:0x6b2a0c});
